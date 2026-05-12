@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStore | Watches & Perfumes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fa-solid fa-store"></i> LuxeStore
+        </div>
+        <div class="nav-search">
+            <input type="text" id="searchInput" placeholder="Search for watches, perfumes...">
+            <button><i class="fa-solid fa-search"></i></button>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#" id="cartIcon"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count">0</span></a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Premium Watches & Perfumes</h1>
+            <p>Discover our exclusive collection for Men, Women, and Unisex.</p>
+            <a href="#products" class="btn-primary">Shop Now</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="products" class="container">
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <h3>Category:</h3>
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="watches">Watches</button>
+                <button class="filter-btn" data-category="perfumes">Perfumes</button>
+            </div>
+            <div class="filter-group">
+                <h3>Gender:</h3>
+                <button class="filter-btn active" data-type="all">All</button>
+                <button class="filter-btn" data-type="male">Male</button>
+                <button class="filter-btn" data-type="female">Female</button>
+                <button class="filter-btn" data-type="unisex">Unisex</button>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be injected here via JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Complete Your Purchase</h2>
+            <p class="modal-subtitle">Fill in your details to place the order.</p>
+
+            <div class="selected-product-info">
+                <img id="modalProductImg" src="" alt="Product">
+                <div class="info-text">
+                    <h3 id="modalProductName">Product Name</h3>
+                    <p id="modalProductPrice">$0.00</p>
+                </div>
+            </div>
+
+            <!-- 
+              IMPORTANT: Replace "YOUR_EMAIL_HERE@example.com" with your actual email address 
+              to receive orders directly to your inbox. 
+            -->
+            <form action="https://formsubmit.co/jerinshaji7941@gmail.com" method="POST" class="checkout-form">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="Product_Ordered" id="formProductName" value="">
+                <input type="hidden" name="Price" id="formProductPrice" value="">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="Name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="Phone" required placeholder="+1 234 567 8900">
+                </div>
+
+                <div class="form-group">
+                    <label>Full Address</label>
+                    <textarea name="Address" rows="3" required placeholder="123 Main Street, Apt 4B"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City/Place</label>
+                        <input type="text" name="City" required placeholder="New York">
+                    </div>
+                    <div class="form-group">
+                        <label>Pin Code / Zip</label>
+                        <input type="text" name="Pincode" required placeholder="10001">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Place Order Securely</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LuxeStore. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
